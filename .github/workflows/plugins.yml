@@ -1,0 +1,38 @@
+name: plugins
+
+# Runs on every pull request into main, with no `paths` filter: when this check is required by
+# branch protection, a filtered-out run would leave docs-only pull requests waiting forever.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  plugin-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Claude Code
+        # Pinned, so a CLI release cannot change what "valid" means without a pull request here.
+        run: npm install --global @anthropic-ai/claude-code@2.1.268
+
+      - name: Validate marketplace and plugins
+        run: |
+          claude plugin validate --strict .
+          for dir in plugins/*/; do
+            claude plugin validate --strict "$dir"
+          done
+
+      - name: Changed plugins raise their version
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-plugin-versions.mjs "origin/${{ github.base_ref }}"

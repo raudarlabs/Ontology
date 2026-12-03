@@ -1,0 +1,14 @@
+{
+  "name": "devart-ontology",
+  "owner": {
+    "name": "Devart"
+  },
+  "description": "Claude Code plugins for the Devart Ontology Kit",
+  "plugins": [
+    {
+      "name": "ontology-kit",
+      "source": "./plugins/ontology-kit",
+      "description": "Commands for setting up and updating the Devart Ontology Kit in a product's ontology repository"
+    }
+  ]
+}
