@@ -2,7 +2,7 @@
 name: ontology-kit-install
 description: Set the Devart Ontology Kit up in this folder - the product's ontology repository - pin a kit version, lay its files out, then start the product's onboarding (or the Roastery demo).
 disable-model-invocation: true
-argument-hint: "[kit version, default: the latest] [demo]"
+argument-hint: "[kit version, default: the latest release, or the newest test build before the first release] [demo]"
 ---
 
 # /ontology-kit-install
@@ -64,7 +64,8 @@ builds:` that have a wheel for this machine, newest first, the `latest:` release
   version is the second part of the file name (`devart_ontology_kit-<version>-…`). Use it in place of the index below,
   and say that it is a local build.
 - Otherwise **the latest release** (`X.Y.Z`, compared number by number). A test build (`X.Y.Z.devN`) is never "the
-  latest"; it is installed by naming it. No release and no version named: say so, name the test builds, stop.
+  latest" while a release exists; it is installed by naming it. **No release published yet**: the newest test build -
+  say that there is no release yet and that this is a test build.
 - This machine's platform has no wheel: say which platforms there are, and stop.
 
 Say which version you install - and, for a test build or a local build, that it is one. Then:

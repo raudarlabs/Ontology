@@ -2,7 +2,7 @@
 name: ontology-kit-update
 description: Move this repository's Devart Ontology Kit to another version - the version pin and the kit's files - and say what changed.
 disable-model-invocation: true
-argument-hint: "[kit version, default: the latest release]"
+argument-hint: "[kit version, default: the latest release, or the newest test build before the first release]"
 ---
 
 # /ontology-kit-update
@@ -29,7 +29,7 @@ uv run --no-project python "<this skill's base directory>/../../scripts/kit_vers
 ```
 
 `404` or `none`: stop and say so. The target: a version in `$ARGUMENTS` if listed, else the latest release (a test
-build only by name). Compare with the pinned one:
+build only by name); with no release published yet, the newest test build - say it is one. Compare with the pinned one:
 - **the same** (and not a local build) - already on it; stop;
 - **higher** - ask with AskUserQuestion: **"Move this repository from <current> to <target>?"** - *Move* / *Not now*;
 - **lower** - a downgrade: ask the same, saying it is one.

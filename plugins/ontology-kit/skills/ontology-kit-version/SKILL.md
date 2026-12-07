@@ -16,4 +16,4 @@ may create `.claude/ontology-kit/.venv`, which is not tracked). Answer in the pe
    `latest:` line (`http: none` or not 200/404: say the index could not be read, and skip this).
 
 Answer in a short block: pinned, files match or not, latest release. Then one line: below the latest -
-`/ontology-kit-update` moves the pin; at the latest - up to date; a test or local build - say so.
+`/ontology-kit-update` moves the pin; at the latest - up to date; a test or local build - say so (with no release yet, on the newest test build is up to date).

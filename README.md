@@ -21,8 +21,8 @@ plugin, and the plugin's version never limits which kit version a repository can
 
 | Command | What it does |
 |---|---|
-| `/ontology-kit-install [version \| wheel] [demo]` | Sets the kit up in the current folder (the product's ontology repository): pins a version, lays out its skills and the MCP server, then starts the step-by-step onboarding, or the Roastery demo. |
-| `/ontology-kit-update [version]` | Moves the repository's pin and kit files to another version (the latest release by default). |
+| `/ontology-kit-install [version \| wheel] [demo]` | Sets the kit up in the current folder (the latest release by default; before the first release, the newest test build) (the product's ontology repository): pins a version, lays out its skills and the MCP server, then starts the step-by-step onboarding, or the Roastery demo. |
+| `/ontology-kit-update [version]` | Moves the repository's pin and kit files to another version (the latest release by default; before the first release, the newest test build). |
 | `/ontology-kit-version` | Says which version is pinned, whether the kit's files match it, and whether a newer release is published. Read-only. |
 | `/ontology-kit-list-versions` | Lists the versions published, newest first - releases and test builds apart, the latest release and the pinned one marked. Read-only. |
 
@@ -73,7 +73,7 @@ new session), or load the working copy directly:
 `claude --plugin-dir D:/dbForge/Devart-Ontology/plugins/ontology-kit`.
 
 To try the kit before a version is published, build a wheel from the kit's checkout
-(`python -I ci/build_wheels.py --version 0.9.0.dev1 --rid win-x64`, or `osx-arm64`, `linux-x64`),
+(`python -I ci/build_wheels.py --version 0.9.0.dev5 --rid win-x64`, or `osx-arm64`, `linux-x64`),
 then in an empty folder: `/ontology-kit-install <path to the wheel> demo`.
 
 ## Validate
